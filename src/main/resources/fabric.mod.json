@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "vidamobs",
+  "version": "${version}",
+  "name": "Vida de mobs",
+  "description": "Muestra encima de cada mob su vida en número (vida actual|vida máxima).",
+  "authors": ["Modmc"],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": ["vidamobs.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21"
+  }
+}
