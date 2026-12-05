@@ -25,8 +25,8 @@ import org.slf4j.LoggerFactory;
 public final class VidaMobsRender {
     private static final Logger LOG = LoggerFactory.getLogger("vidamobs");
     private static final long TICKS_VISIBLE = 200L; // 10 segundos
-    private static final double RANGO_MIRADA = 48.0D;
-    private static final double RANGO_DIBUJO_SQR = 64.0D * 64.0D;
+    private static final double RANGO_MIRADA = 10.0D;
+    private static final double RANGO_DIBUJO_SQR = 10.0D * 10.0D;
 
     private static final Map<Integer, Float> ultimaVida = new HashMap<>();
     private static final Map<Integer, Long> ultimoDano = new HashMap<>();
@@ -79,6 +79,8 @@ public final class VidaMobsRender {
     }
 
     private static boolean debeMostrar(Minecraft mc, LivingEntity e) {
+        // Solo mobs a 10 bloques o menos del jugador (distancia 3D).
+        if (e.distanceToSqr(mc.player) > RANGO_DIBUJO_SQR) return false;
         if (e.getId() == mirado) return true;
         Long t = ultimoDano.get(e.getId());
         return t != null && mc.level.getGameTime() - t <= TICKS_VISIBLE;
@@ -98,8 +100,7 @@ public final class VidaMobsRender {
                 double y = Mth.lerp(parcial, le.yo, le.getY());
                 double z = Mth.lerp(parcial, le.zo, le.getZ());
                 double dx = x - camara.x, dy = y - camara.y, dz = z - camara.z;
-                if (dx * dx + dy * dy + dz * dz > RANGO_DIBUJO_SQR) continue;
-                dibujar(mc, le, poseStack, buffer, dx, dy, dz);
+                                dibujar(mc, le, poseStack, buffer, dx, dy, dz);
             }
             buffer.endBatch();
         } catch (Throwable t) {
