@@ -43,14 +43,14 @@ public final class VidaMobsRender {
         String texto = actual + "|" + maxima;
 
         float porcentaje = maxima > 0 ? (float) actual / (float) maxima : 0f;
-        int color = porcentaje > 0.5f ? 0x55FF55 : (porcentaje > 0.25f ? 0xFFFF55 : 0xFF5555);
+        int color = porcentaje > 0.5f ? 0xFF55FF55 : (porcentaje > 0.25f ? 0xFFFFFF55 : 0xFFFF5555);
 
         float altura = entity.getBbHeight() + 0.5F + (entity.hasCustomName() ? 0.3F : 0.0F);
 
         poseStack.pushPose();
         poseStack.translate(0.0F, altura, 0.0F);
         poseStack.mulPose(mc.getEntityRenderDispatcher().cameraOrientation());
-        poseStack.scale(-0.025F, -0.025F, 0.025F);
+        poseStack.scale(0.025F, -0.025F, 0.025F);
 
         Matrix4f matriz = poseStack.last().pose();
         Font fuente = mc.font;
