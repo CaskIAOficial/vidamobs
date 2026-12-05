@@ -7,7 +7,6 @@
   "authors": ["Modmc"],
   "license": "MIT",
   "environment": "client",
-  "mixins": ["vidamobs.mixins.json"],
   "entrypoints": {
     "client": ["vidamobs.VidaMobsClient"]
   },
